@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <script>
-      const p = location.pathname + location.search + location.hash;
+      var p = location.pathname + location.search + location.hash;
 
-      const repo = "/marker_Map";
+      var base = "/marker_Map/";
 
-      const base = p.startsWith(repo + "/") ? repo : "";
+      if (!p.startsWith(base)) base = "";
 
       sessionStorage.redirect = p;
-      location.replace(`${base}/`);
+      location.replace(base + "/");
     </script>
   </head>
   <body></body>
